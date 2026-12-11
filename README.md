@@ -1,5 +1,26 @@
-# Sidonance
+# Sidonance · 0.1.0 (development preview)
 
-Independent Albanian offline Windows ERP. No fiscalization, cloud services, telemetry, or runtime internet access. Development uses GitHub; end users receive a standalone Windows installer.
+Independent Albanian Windows desktop ERP. Completely offline runtime: no fiscalization, cloud, telemetry, online licensing or remote assets. GitHub is development-only.
 
-Status: early development; not approved for live accounting.
+## Developer setup (Windows x64)
+Install Node.js 24 LTS and use GitHub Desktop to clone or pull this repository. From a terminal in the repository:
+```powershell
+npm install
+npm test
+npm start
+npm run dist:win
+```
+The build machine needs internet on the first dependency/tool download. End users do not. The intended installer is `release/Sidonance-Setup-0.1.0-x64.exe` (full NSIS, not a web installer). No installer has yet been validated. No automatic updater. The installer is unsigned until code signing is arranged. Keep the generated package-lock.json under version control once dependencies have been resolved and tested.
+
+## Current functional slice
+- Single local company, user-defined chart of accounts, ALL with two decimal places.
+- Integer minor units; atomic balanced journal posting, reversal and cumulative trial balance.
+- Irreversible period lock in this preview; local audit records; consistent SQLite backup via VACUUM INTO.
+- Albanian React UI, Electron sandbox and context isolation; network requests denied; no runtime server.
+- SQLite stored under Electron userData, outside installation directory. Reinstall/upgrade must preserve user data.
+
+## Not ready for real company data
+No authentication/roles, restore UI, date-filtered reports, exports, sales/purchases, stock, treasury, payroll, fixed assets or production yet. No verified statutory chart or reporting rules. No Financa 5 installation available, therefore direct parity is unverified. Tests supplied but not yet executed. Do not enter real accounting data. See docs/ROADMAP.md.
+
+## Release gates
+On clean offline Windows VM: install, launch, post, back up, restore (once implemented), upgrade with existing database, uninstall/reinstall and verify preservation. Validate accounting with a qualified accountant. Sign installer where appropriate. No fiscalization in any release.

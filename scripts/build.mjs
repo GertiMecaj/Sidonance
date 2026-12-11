@@ -1,0 +1,2 @@
+import {build} from 'esbuild';
+await build({entryPoints:['src/main.ts','src/preload.ts'],bundle:true,platform:'node',target:'node24',format:'cjs',outdir:'dist',outExtension:{'.js':'.cjs'},external:['electron','node:sqlite']});
