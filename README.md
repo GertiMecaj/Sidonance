@@ -10,7 +10,7 @@ npm test
 npm start
 npm run dist:win
 ```
-The build machine needs internet on the first dependency/tool download. End users do not. The intended installer is `release/Sidonance-Setup-0.1.0-x64.exe` (full NSIS, not a web installer). No installer has yet been validated. No automatic updater. The installer is unsigned until code signing is arranged. Keep the generated package-lock.json under version control once dependencies have been resolved and tested.
+The build machine needs internet on the first dependency/tool download. End users do not. The intended installer is `release/Sidonance-Setup-0.1.0-x64.exe` (full NSIS, not a web installer). No installer has yet been validated. The Windows installer workflow runs on relevant main-branch pushes or manually from the Actions tab; if successful, download and extract its installer artifact. No automatic updater. The installer is unsigned until code signing is arranged. Keep the generated package-lock.json under version control once dependencies have been resolved and tested.
 
 ## Current functional slice
 - Single local company, user-defined chart of accounts, ALL with two decimal places.
@@ -20,7 +20,7 @@ The build machine needs internet on the first dependency/tool download. End user
 - SQLite stored under Electron userData, outside installation directory. Reinstall/upgrade must preserve user data.
 
 ## Not ready for real company data
-No authentication/roles, restore UI, date-filtered reports, exports, sales/purchases, stock, treasury, payroll, fixed assets or production yet. No verified statutory chart or reporting rules. No Financa 5 installation available, therefore direct parity is unverified. Tests supplied but not yet executed. Do not enter real accounting data. See docs/ROADMAP.md.
+No authentication/roles, restore UI, date-filtered reports, exports, sales/purchases, stock, treasury, payroll, fixed assets or production yet. No verified statutory chart or reporting rules. No Financa 5 installation available, therefore direct parity is unverified. Four ledger tests passed locally under Node 22.16 with matching committed source hashes; the target Node 24/Electron Windows build is not yet verified. Do not enter real accounting data. See docs/ROADMAP.md.
 
 ## Release gates
 On clean offline Windows VM: install, launch, post, back up, restore (once implemented), upgrade with existing database, uninstall/reinstall and verify preservation. Validate accounting with a qualified accountant. Sign installer where appropriate. No fiscalization in any release.
