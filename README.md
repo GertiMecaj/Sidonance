@@ -1,4 +1,4 @@
-# Sidonance · 0.2.2 (development preview)
+# Sidonance · 0.2.3 (development preview)
 
 Independent Albanian Windows desktop ERP. Completely offline runtime: no fiscalization, cloud, telemetry, online licensing or remote assets. GitHub is development-only.
 
@@ -10,7 +10,7 @@ npm test
 npm start
 npm run dist:win
 ```
-The build machine needs internet on the first dependency/tool download. End users do not. The intended installer is `release/Sidonance-Setup-0.2.2-x64.exe` (full NSIS, not a web installer). No installer has yet been validated. The Windows installer workflow runs on relevant main-branch pushes or manually from the Actions tab; if successful, download and extract its installer artifact. No automatic updater. The installer is unsigned until code signing is arranged. Keep the generated package-lock.json under version control once dependencies have been resolved and tested.
+The build machine needs internet on the first dependency/tool download. End users do not. The intended installer is `release/Sidonance-Setup-0.2.3-x64.exe` (full NSIS, not a web installer). No installer has yet been validated. The Windows installer workflow runs on relevant main-branch pushes or manually from the Actions tab; if successful, download and extract its installer artifact. No automatic updater. The installer is unsigned until code signing is arranged. Keep the generated package-lock.json under version control once dependencies have been resolved and tested.
 
 ## Current functional slice
 - Single local company, user-defined chart of accounts, ALL with two decimal places.
@@ -33,3 +33,6 @@ Run `npm install` once after pulling this version (new ExcelJS production depend
 
 ## 0.2.2 PDF export
 No new dependencies. Export the current module or all implemented reports as a landscape A4 PDF; each report starts a new page and table headings repeat. Open an invoice's Detaje and choose Ruaj faturën në PDF for a separate portrait A4 internal document. Electron renders locally with JavaScript disabled and escaped content, then removes temporary HTML. No fiscalization or internet. Report data is cumulative/current; no date filtering. Invoice company information is limited to existing company name settings. HTML tests added; PDF rendering and pagination still require Windows verification.
+
+## 0.2.3 visual refresh
+Install dependencies after pulling (`npm install`): Lucide React 0.469.0 (free ISC-licensed icons with bundled notices) adds local vector icons. Grouped navigation, redesigned dashboard and real quick actions, refined tables/forms, subtle local CSS entrance/hover/feedback animations, persistent animation toggle and OS reduced-motion support. No remote fonts, animations, images or network services. No accounting or database changes. Windows visual/build verification pending.
