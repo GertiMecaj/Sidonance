@@ -15,6 +15,13 @@ app.whenReady().then(()=>{
  session.defaultSession.setPermissionCheckHandler(()=>false);
  function handle(name:string,fn:(...args:any[])=>unknown){ipcMain.handle(name,(event,...args)=>{if(!win||event.sender!==win.webContents||event.senderFrame!==win.webContents.mainFrame)throw Error('Kërkesë e palejuar.');return fn(...args);});}
  handle('snapshot',()=>ledger.snapshot());
+ handle('business',()=>ledger.business());
+ handle('partner',p=>ledger.partner(p));
+ handle('warehouse',w=>ledger.warehouse(w));
+ handle('item',i=>ledger.item(i));
+ handle('invoice',i=>ledger.invoice(i));
+ handle('payment',p=>ledger.payment(p));
+ handle('invoiceLines',id=>ledger.invoiceLines(id));
  handle('addAccount',(a:Account)=>ledger.addAccount(a));
  handle('post',(j:JournalInput)=>ledger.post(j));
  handle('reverse',(id:number,date:string)=>ledger.reverse(id,date));

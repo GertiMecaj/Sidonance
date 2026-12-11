@@ -1,0 +1,11 @@
+export type Partner={code:string;name:string;kind:'customer'|'supplier'|'both';taxId:string;address:string;terms:number};
+export type Warehouse={code:string;name:string};
+export type Item={code:string;name:string;kind:'goods'|'service';unit:string;inventory:string;income:string;expense:string};
+export type InvoiceLine={item:string;quantity:number;price:number;vat:number};
+export type InvoiceInput={kind:'sale'|'purchase';number:string;date:string;due:string;partner:string;warehouse:string;control:string;vatAccount:string;lines:InvoiceLine[]};
+export type Invoice={id:number;kind:'sale'|'purchase';number:string;date:string;due:string;partner:string;warehouse:string;control:string;net:number;tax:number;total:number;paid:number;entry_id:number};
+export type PaymentInput={invoice:number;date:string;number:string;cash:string;amount:number};
+export type Payment={id:number;invoice:number;date:string;number:string;cash:string;amount:number;entry_id:number};
+export type Stock={warehouse:string;item:string;quantity:number;value:number};
+export type BusinessSnapshot={partners:Partner[];warehouses:Warehouse[];items:Item[];invoices:Invoice[];payments:Payment[];stock:Stock[]};
+export type BusinessAPI={business:()=>Promise<BusinessSnapshot>;partner:(p:Partner)=>Promise<void>;warehouse:(w:Warehouse)=>Promise<void>;item:(i:Item)=>Promise<void>;invoice:(i:InvoiceInput)=>Promise<number>;payment:(p:PaymentInput)=>Promise<number>;invoiceLines:(id:number)=>Promise<(InvoiceLine&{net:number;tax:number;cost:number})[]>};
