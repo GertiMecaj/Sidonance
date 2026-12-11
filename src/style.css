@@ -2,3 +2,5 @@
 aside{overflow-y:auto;gap:3px;padding-top:22px}.brand{margin-bottom:18px}aside button{padding:10px 12px}.sidebarfoot{padding-bottom:4px}.fields{margin-bottom:14px}.fields label{min-width:150px}.fields label input,.fields label select{font-weight:400}
 
 .header-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.excel-button{background:#226346;color:#fff}.header-tools button{font-size:12px;padding:9px 12px}header{gap:16px;flex-wrap:wrap}
+
+.pdf-button{background:#424A7B;color:#fff}.invoice-pdf{display:flex;justify-content:flex-end;margin:0 0 12px}
