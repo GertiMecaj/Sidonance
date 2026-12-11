@@ -13,7 +13,7 @@ Sources (public descriptions, not proprietary code): https://www.isd.com.al/Fina
 | Assets | Categories, cards, acquisitions, disposal, transfers, maintenance, depreciation methods, ledger integration | Pending |
 | Payroll/HR | Employees, contracts, time, pay elements, contributions, taxes, payments, payroll history | Pending; professional validation required |
 | Tax accounting | Offline VAT, purchase/sales books, tax accruals, payments, withholding, profit tax | Configurable invoice VAT only; no fiscalization |
-| Reporting | Trial balance, dated ledger, balance sheet, P&L, cashflow, comparative, pivot, custom, print/PDF/Excel/CSV | Cumulative trial balance, stock and open items only |
+| Reporting | Trial balance, dated ledger, balance sheet, P&L, cashflow, comparative, pivot, custom, print/PDF/Excel/CSV | Cumulative trial balance, stock, open items and XLSX export of currently implemented operational reports; remaining reporting pending |
 | Admin | Local login, roles, company separation, yearly carryover, permissions per action, audit log | Single company and event log only |
 | Continuity | Import/export, backup/restore, migration safety, offline installer upgrade, recovery tests | Backup + v2 migration backup + installer configuration; restore pending |
 | Offline acceptance | No network dependency; clean disconnected Windows installation, full workflow validation and upgrade | Pending runtime validation |

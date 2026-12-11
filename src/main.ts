@@ -1,7 +1,9 @@
 import {app,BrowserWindow,ipcMain,dialog,session} from 'electron';
-import {join} from 'node:path';
+import {join,extname} from 'node:path';
 import {existsSync} from 'node:fs';
 import {Ledger} from './ledger.ts';
+import {buildExcel} from './excel-export.ts';
+import {exportScopes,scopeNames,type ExportScope} from './export-types.ts';
 import type {Account,JournalInput} from './types.ts';
 let ledger:Ledger;
 let win:BrowserWindow|null=null;
@@ -28,6 +30,17 @@ app.whenReady().then(()=>{
  handle('entryLines',(id:number)=>ledger.entryLines(id));
  handle('lock',(date:string)=>ledger.lock(date));
  handle('company',(name:string)=>ledger.company(name));
+ handle('exportExcel',async(scope:ExportScope)=>{
+  if(!exportScopes.includes(scope))throw Error('Raporti nuk është i vlefshëm.');
+  if(!win)return null;
+  const result=await dialog.showSaveDialog(win,{title:'Eksporto në Excel – '+scopeNames[scope],defaultPath:'Sidonance-'+scope+'-'+new Date().toISOString().slice(0,10)+'.xlsx',filters:[{name:'Excel Workbook',extensions:['xlsx']}]});
+  if(result.canceled||!result.filePath)return null;
+  const file=result.filePath;
+  if(extname(file).toLowerCase()!=='.xlsx')throw Error('Përdorni prapashtesën .xlsx.');
+  const book=buildExcel(ledger,scope);
+  await book.xlsx.writeFile(file);
+  return file;
+ });
  handle('backup',async()=>{if(!win)return null;const result=await dialog.showSaveDialog(win,{title:'Ruaj kopjen rezervë',defaultPath:'Sidonance-'+new Date().toISOString().slice(0,10)+'.sqlite',filters:[{name:'SQLite',extensions:['sqlite']}]});if(result.canceled||!result.filePath)return null;if(existsSync(result.filePath))throw Error('Zgjidhni një emër të ri.');ledger.backup(result.filePath);return result.filePath;});
  win=new BrowserWindow({width:1360,height:850,minWidth:900,minHeight:620,backgroundColor:'#F1EAE9',title:'Sidonance',webPreferences:{preload:join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true,webSecurity:true}});
  win.webContents.setWindowOpenHandler(()=>({action:'deny'}));
